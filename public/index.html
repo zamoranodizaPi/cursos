@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Training Hub | Modulo Ofertas</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">TH</div>
+          <div>
+            <strong>Training Hub</strong>
+            <span>Professional LMS</span>
+          </div>
+        </div>
+        <nav class="nav">
+          <a class="active" href="#dashboard">Dashboard</a>
+          <a href="#courses">Courses</a>
+          <a href="#player">Course player</a>
+          <a href="#assessments">Assessments</a>
+          <a href="#analytics">Analytics</a>
+          <a href="#certificates">Certificates</a>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Enterprise learning workspace</p>
+            <h1>Modulo Ofertas</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="ghost">Draft</button>
+            <button>Publish course</button>
+          </div>
+        </header>
+
+        <section id="dashboard" class="grid hero-grid">
+          <article class="panel hero-panel">
+            <div class="course-meta">
+              <span>Presencial</span>
+              <span>Intermedio</span>
+              <span>6 modulos</span>
+            </div>
+            <h2>Calculo profesional de ofertas de venta por unidad</h2>
+            <p>
+              Curso basado en formulas oficiales y ejercicios en Excel para preparar,
+              validar y auditar ofertas por unidad.
+            </p>
+            <div class="hero-actions">
+              <a class="button" href="#player">Open player</a>
+              <a class="button secondary" href="#assessments">View assessment</a>
+            </div>
+          </article>
+
+          <article class="panel stats-panel">
+            <h3>Course readiness</h3>
+            <div class="metric">
+              <span>Content mapped</span>
+              <strong>74%</strong>
+            </div>
+            <div class="progress"><span style="width:74%"></span></div>
+            <div class="stat-list">
+              <div><strong>14</strong><span>Lessons</span></div>
+              <div><strong>5</strong><span>Formula groups</span></div>
+              <div><strong>1</strong><span>Assessment</span></div>
+            </div>
+          </article>
+        </section>
+
+        <section id="courses" class="section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Course management</p>
+              <h2>Course structure</h2>
+            </div>
+            <button class="ghost">Edit outline</button>
+          </div>
+          <div class="modules" id="moduleList"></div>
+        </section>
+
+        <section id="player" class="section player">
+          <div class="player-nav panel">
+            <h3>Course navigation</h3>
+            <div id="lessonNav"></div>
+          </div>
+          <article class="player-content panel">
+            <p class="eyebrow">Current lesson</p>
+            <h2>Incremental price calculation</h2>
+            <p>
+              The incremental price combines heat-rate curve coefficients, fuel price,
+              fuel mix, O&M, transmission tariff, and CENACE tariff.
+            </p>
+            <pre><code>price = ((2 * coefA * (limMin + n * mwIncrement) + coefB) * fuelPrice + omCost)
+        * fuelShare + transmissionTariff + cenaceTariff</code></pre>
+          </article>
+          <aside class="player-side panel">
+            <h3>Progress</h3>
+            <div class="progress large"><span style="width:38%"></span></div>
+            <dl>
+              <dt>Completed</dt><dd>5 of 14 lessons</dd>
+              <dt>Next</dt><dd>MW RRSec</dd>
+              <dt>Assessment</dt><dd>Unlocked after module 5</dd>
+            </dl>
+          </aside>
+        </section>
+
+        <section id="assessments" class="section grid two">
+          <article class="panel">
+            <p class="eyebrow">Assessment engine</p>
+            <h2>Oferta de venta por unidad</h2>
+            <p>Timed assessment with question-bank sourcing and weighted scoring.</p>
+            <div class="assessment-row"><span>Time limit</span><strong>30 min</strong></div>
+            <div class="assessment-row"><span>Passing score</span><strong>80%</strong></div>
+            <div class="assessment-row"><span>Attempts</span><strong>2</strong></div>
+          </article>
+          <article class="panel">
+            <p class="eyebrow">Question bank</p>
+            <h2>Offer calculation bank</h2>
+            <ul class="clean-list">
+              <li>Incremental price</li>
+              <li>Ancillary MW calculations</li>
+              <li>Start costs</li>
+              <li>Thermal and hydro rules</li>
+            </ul>
+          </article>
+        </section>
+
+        <section id="analytics" class="section grid three">
+          <article class="panel compact"><span>Completion</span><strong>38%</strong></article>
+          <article class="panel compact"><span>Average score</span><strong>Pending</strong></article>
+          <article class="panel compact"><span>Certificates</span><strong>0 issued</strong></article>
+        </section>
+      </main>
+    </div>
+    <script src="./app.js"></script>
+  </body>
+</html>

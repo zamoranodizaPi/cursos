@@ -1,0 +1,1330 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PCI Training Hub | Módulo Ofertas</title>
+    <link rel="icon" href="assets/brand/pci-favicon-32.png" sizes="32x32">
+    <link rel="icon" href="assets/brand/pci-favicon-192.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="assets/brand/pci-apple-touch-icon.png">
+    <meta name="msapplication-TileImage" content="assets/brand/pci-tile-icon.png">
+    <link rel="stylesheet" href="design-tokens.css?v=20260611-learning-flow">
+    <link rel="stylesheet" href="styles.css?v=20260611-instructor-qa-fixes">
+  </head>
+  <body>
+    <section class="login-screen" id="loginScreen">
+      <div class="login-brand">
+        <img class="pci-full-logo" src="assets/brand/pci-energy-solutions.svg" alt="PCI Energy Solutions">
+        <span>Training Hub</span>
+      </div>
+
+      <form class="login-card" id="loginForm">
+        <span class="eyebrow">Acceso al portal</span>
+        <h1>Inicia sesión</h1>
+        <p>Ingresa con el usuario asignado para acceder a tus cursos, evaluaciones y módulos permitidos.</p>
+
+        <label class="field">
+          <span>Correo</span>
+          <input name="email" type="email" autocomplete="email" placeholder="usuario@empresa.com" required>
+        </label>
+        <label class="field">
+          <span>Contraseña</span>
+          <input name="password" type="password" autocomplete="current-password" placeholder="Contraseña" required>
+        </label>
+
+        <button class="primary-button full" type="submit">Entrar</button>
+        <small id="loginMessage" class="login-message"></small>
+      </form>
+    </section>
+
+    <div class="app-shell" id="appShell">
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <span class="sidebar-label">Training Hub</span>
+          <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Colapsar panel" aria-expanded="true" title="Colapsar panel"></button>
+        </div>
+
+        <nav class="main-nav" aria-label="Principal">
+          <button class="nav-item is-active" data-view="dashboard" data-short="D" aria-label="Inicio">Inicio</button>
+          <button class="nav-item" data-view="live" data-short="V" aria-label="Sesión en vivo">Sesión en vivo</button>
+          <button class="nav-item" data-view="course" data-short="C" aria-label="Cursos">Cursos</button>
+          <button class="nav-item" data-view="player" data-short="L" aria-label="Lección">Lección</button>
+          <button class="nav-item" data-view="bank" data-short="B" aria-label="Banco de preguntas">Banco de preguntas</button>
+          <button class="nav-item" data-view="users" data-short="U" aria-label="Usuarios">Usuarios</button>
+          <button class="nav-item" data-view="analytics" data-short="A" aria-label="Analítica">Analítica</button>
+          <button class="nav-item" data-view="certificates" data-short="Ce" aria-label="Certificados">Certificados</button>
+        </nav>
+
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div class="topbar-brand">
+            <img class="pci-full-logo" src="assets/brand/pci-energy-solutions.svg" alt="PCI Energy Solutions">
+            <span>Training Hub</span>
+          </div>
+          <label class="topbar-search">
+            <span>Buscar</span>
+            <input id="globalSearchInput" type="search" placeholder="Buscar cursos, lecciones, recursos o participantes" autocomplete="off">
+            <div class="global-search-results" id="globalSearchResults" aria-live="polite"></div>
+          </label>
+          <div class="topbar-actions">
+            <details class="session-chip user-menu">
+              <summary>
+                <span class="user-avatar" aria-hidden="true"></span>
+                <span>
+                  <strong id="currentUserName">Usuario</strong>
+                  <small id="currentUserRole">Rol</small>
+                </span>
+                <svg class="logout-summary-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M15 4.75h1.75A2.25 2.25 0 0 1 19 7v10a2.25 2.25 0 0 1-2.25 2.25H15" />
+                  <path d="M10.75 8.25 7 12l3.75 3.75" />
+                  <path d="M7 12h9.25" />
+                </svg>
+              </summary>
+              <div class="user-menu-panel">
+                <button id="logoutBtn" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M15 4.75h1.75A2.25 2.25 0 0 1 19 7v10a2.25 2.25 0 0 1-2.25 2.25H15" />
+                    <path d="M10.75 8.25 7 12l3.75 3.75" />
+                    <path d="M7 12h9.25" />
+                  </svg>
+                  <span>Salir</span>
+                </button>
+              </div>
+            </details>
+          </div>
+        </header>
+
+        <section id="dashboard" class="view is-visible learning-path-home">
+          <section class="learning-now">
+            <div class="learning-now-main">
+              <span class="course-badge">Módulo Ofertas</span>
+              <p class="lesson-position" id="homeLessonPosition">Lección 3 de 9</p>
+              <h2 id="homeLessonTitle">Precio incremental $/MWh</h2>
+              <p id="homeLessonSummary">Continúa con la fórmula térmica y la validación operativa.</p>
+              <p class="executive-learning-quote">Domina el criterio, no solo el cálculo.</p>
+            </div>
+            <aside class="learning-now-side" aria-label="Avance del curso">
+              <div class="lesson-count" id="homeLessonCount">3/9</div>
+              <span>avance del curso</span>
+              <div class="wide-progress"><span id="homeLessonProgress" style="width: 33%"></span></div>
+              <small id="homeLessonDuration">18 min estimados</small>
+              <button class="primary-button" id="continueLearningBtn" data-jump="player">Continuar</button>
+            </aside>
+          </section>
+
+          <section class="journey-outline" aria-label="Ruta del curso">
+            <div class="section-kicker">
+              <span class="eyebrow">Ruta de aprendizaje</span>
+              <h3>Lo que sigue</h3>
+            </div>
+            <ol class="lesson-journey" id="homeLearningJourney"></ol>
+          </section>
+
+          <div class="learning-next-grid">
+            <section class="recent-progress">
+              <span class="eyebrow">Progreso reciente</span>
+              <h3>Último avance</h3>
+              <p>Terminaste la introducción operativa y abriste la lección de precio incremental.</p>
+              <div class="progress-note">El curso guardó tu avance automáticamente.</div>
+            </section>
+
+            <section class="upcoming-learning-action">
+              <span class="eyebrow">Evaluación</span>
+              <h3>Diagnóstico técnico de ofertas</h3>
+              <p>Completa 2 lecciones más para desbloquear el intento recomendado.</p>
+              <button class="secondary-button" data-jump="bank">Ver temario de evaluación</button>
+            </section>
+
+            <section class="certificate-path">
+              <span class="eyebrow">Certificado</span>
+              <h3>Camino a certificación</h3>
+              <p>Completa el curso y aprueba la evaluación final para habilitar la emisión.</p>
+              <div class="mini-progress"><span style="width: 38%"></span></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="dashboardOld" class="view dashboard-legacy">
+          <div class="learning-hero-row">
+            <article class="learning-hero">
+              <div class="learning-hero-content">
+                <span class="course-badge">Bid-to-Bill enablement</span>
+                <h2 data-course-field="title">Módulo Ofertas</h2>
+                <p data-course-field="description">Entrenamiento profesional para preparar, validar y explicar ofertas de venta por unidad con criterios de mercado, trazabilidad y soporte técnico.</p>
+                <div class="hero-people">
+                  <span><strong>Instructor</strong> Vicente Carrizosa</span>
+                  <span><strong>Grupo</strong> 24 participantes</span>
+                </div>
+                <div class="hero-actions">
+                  <button class="primary-button" data-jump="player">Continuar</button>
+                  <button class="secondary-button" data-jump="player">Vista previa</button>
+                  <button class="ghost-button" data-jump="course">Editar</button>
+                </div>
+              </div>
+              <div class="course-cover">
+                <span>MO</span>
+                <div class="progress-orbit" aria-label="Avance del curso 42 por ciento">42%</div>
+              </div>
+            </article>
+
+            <aside class="course-health">
+              <div>
+                <span>Progreso</span>
+                <strong>42%</strong>
+                <div class="mini-progress"><span style="width: 42%"></span></div>
+              </div>
+              <div>
+                <span>Participantes</span>
+                <strong>24</strong>
+              </div>
+              <div>
+                <span>Finalización</span>
+                <strong>38%</strong>
+              </div>
+              <div>
+                <span>Evaluaciones</span>
+                <strong>2</strong>
+              </div>
+            </aside>
+          </div>
+
+          <section class="continue-learning">
+            <div>
+              <span class="eyebrow">Continuar aprendizaje</span>
+              <h3>Precio incremental $/MWh</h3>
+              <p>Lección activa: fórmula térmica, escalones de incremento y validación operativa.</p>
+              <div class="learning-context">
+                <span>Última apertura: sesión presencial</span>
+                <span>Siguiente: Validación de parámetros de oferta</span>
+              </div>
+            </div>
+            <div class="continue-action">
+              <span>18 min estimados</span>
+              <button class="primary-button" data-jump="player">Continuar lección</button>
+            </div>
+            <div class="wide-progress" aria-hidden="true"><span style="width: 42%"></span></div>
+          </section>
+
+          <div class="learning-split">
+            <section class="module-accordion">
+              <div class="section-kicker">
+                <span class="eyebrow">Contenido</span>
+                <h3>Módulos del curso</h3>
+              </div>
+              <details open>
+                <summary>
+                  <span>01</span>
+                  <strong>Fundamentos de ofertas</strong>
+                  <small>3 lecciones · 90 min · En curso</small>
+                </summary>
+                <p>Contexto operativo, estructura de parámetros y reglas para preparar ofertas trazables.</p>
+              </details>
+              <details>
+                <summary>
+                  <span>02</span>
+                  <strong>Precio incremental</strong>
+                  <small>4 lecciones · 120 min · En curso</small>
+                </summary>
+                <p>Fórmulas, rangos de validación, incrementos por escalón y revisión técnica.</p>
+              </details>
+              <details>
+                <summary>
+                  <span>03</span>
+                  <strong>Servicios conexos y arranque</strong>
+                  <small>5 lecciones · 150 min · Pendiente</small>
+                </summary>
+                <p>Criterios de AGC, arranque, reserva y documentación de soporte para auditoría.</p>
+              </details>
+            </section>
+
+            <section class="activity-feed">
+              <div class="section-kicker">
+                <span class="eyebrow">En vivo</span>
+                <h3>Actividad reciente</h3>
+              </div>
+              <div class="timeline-list">
+                <article>
+                  <span></span>
+                  <div><strong>Vicente publicó contenido</strong><p>Contenido de ofertas preparado para sesión presencial.</p></div>
+                </article>
+                <article>
+                  <span></span>
+                  <div><strong>Evaluación disponible</strong><p>Intentos y calificación mínima configurados.</p></div>
+                </article>
+                <article>
+                  <span></span>
+                  <div><strong>Grupo piloto inscrito</strong><p>Participantes listos para iniciar seguimiento.</p></div>
+                </article>
+              </div>
+            </section>
+          </div>
+
+          <div class="learning-bottom">
+            <article class="exam-card">
+              <span class="eyebrow">Próxima evaluación</span>
+              <h3>Diagnóstico técnico de ofertas</h3>
+              <div class="exam-meta">
+                <span>20 preguntas</span>
+                <span>45 minutos</span>
+                <span>80% mínimo</span>
+                <span>3 intentos</span>
+              </div>
+              <button class="primary-button" data-jump="bank">Iniciar evaluación</button>
+            </article>
+
+            <article class="certification-card">
+              <span class="eyebrow">Certificación</span>
+              <h3>Progreso para certificado</h3>
+              <p>Completa las lecciones requeridas y aprueba la evaluación final para habilitar la emisión.</p>
+              <div class="mini-progress"><span style="width: 42%"></span></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="dashboardLegacy" class="view dashboard-legacy">
+          <div class="hero-panel">
+            <div>
+            <span class="eyebrow">Bid-to-Bill enablement</span>
+              <h2 data-course-field="title">Módulo Ofertas</h2>
+              <p data-course-field="description">Entrenamiento profesional para preparar, validar y explicar ofertas de venta por unidad con criterios de mercado, trazabilidad y soporte técnico.</p>
+          </div>
+            <div class="hero-stats">
+              <div><strong>6</strong><span>Secciones</span></div>
+              <div><strong>12</strong><span>Lecciónes</span></div>
+              <div><strong>80%</strong><span>Aprobación</span></div>
+            </div>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric-card">
+              <span>Participantes</span>
+              <strong>24</strong>
+              <small>Grupo presencial piloto</small>
+            </article>
+            <article class="metric-card">
+              <span>Avance promedio</span>
+              <strong>38%</strong>
+              <small>Lecciónes completadas</small>
+            </article>
+            <article class="metric-card">
+              <span>Evaluaciones</span>
+              <strong>2</strong>
+              <small>Diagnóstico y final</small>
+            </article>
+            <article class="metric-card">
+              <span>Certificados</span>
+              <strong>0</strong>
+              <small>Pendientes de aprobación</small>
+            </article>
+          </div>
+
+          <div class="content-grid">
+            <article class="panel span-2">
+              <div class="panel-heading">
+                <h3>Continuar capacitación</h3>
+                <button class="text-button" data-jump="player">Abrir player</button>
+              </div>
+              <div class="course-row">
+                <div class="course-code">MO</div>
+                <div>
+                  <strong>Precio incremental $/MWh</strong>
+                  <p>Lección activa: fórmula térmica, escalones de incremento y validación operativa.</p>
+                  <div class="progress-line"><span style="width: 42%"></span></div>
+                </div>
+                <span class="pill">42%</span>
+              </div>
+            </article>
+
+            <article class="panel">
+              <h3>Próxima evaluación</h3>
+              <p>Diagnóstico técnico de ofertas: 20 preguntas, 45 minutos, aprobación mínima de 80%.</p>
+              <button class="secondary-button" data-jump="bank">Ver banco</button>
+            </article>
+          </div>
+
+          <div class="dashboard-flow">
+            <article class="panel activity-panel">
+              <div class="panel-heading">
+                <h3>Actividad reciente</h3>
+                <span class="pill">En vivo</span>
+              </div>
+              <div class="activity-timeline">
+                <div><strong>Curso actualizado</strong><span>Contenido de ofertas preparado para sesión presencial.</span></div>
+                <div><strong>Evaluación disponible</strong><span>Intentos y calificación mínima configurados.</span></div>
+                <div><strong>Grupo piloto</strong><span>Participantes listos para iniciar seguimiento.</span></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="live" class="view live-session-view">
+          <div class="section-heading live-session-heading">
+            <div>
+              <span class="eyebrow">Cabina del instructor</span>
+              <h2>Sesión en vivo</h2>
+              <p>Controla clase, audiencia, participantes, evaluación y excepciones desde un solo lugar.</p>
+              <span class="live-session-intent">Enfoque de sesión: explicar, demostrar, validar y avanzar.</span>
+            </div>
+            <div class="inline-actions">
+              <button class="secondary-button" id="liveOpenAudienceBtn" type="button">Abrir audiencia</button>
+              <button class="secondary-button" id="liveStartSessionBtn" type="button">Iniciar sesión</button>
+              <button class="secondary-button" id="liveCloseSessionBtn" type="button" disabled>Cerrar sesión</button>
+              <button class="primary-button" id="livePublishBtn" type="button">Publicar lección</button>
+            </div>
+          </div>
+
+          <div class="live-session-grid">
+            <article class="panel live-current-lesson">
+              <span class="eyebrow">Lección actual</span>
+              <h3 id="liveLessonTitle">Lección</h3>
+              <p id="liveLessonMeta">Curso en preparación</p>
+              <div class="live-progress-line">
+                <span id="liveProgressText">Lección 0 de 0</span>
+                <div class="wide-progress"><span id="liveProgressFill" style="width: 0%"></span></div>
+              </div>
+              <div class="live-control-row">
+                <button class="secondary-button" id="livePreviousLessonBtn" type="button">Anterior</button>
+                <button class="secondary-button" id="liveNextLessonBtn" type="button">Siguiente</button>
+                <button class="secondary-button" data-jump="player" type="button">Abrir player</button>
+              </div>
+              <small id="livePresenterStatus">Audiencia lista para sincronizar.</small>
+            </article>
+
+            <article class="panel live-audience-card">
+              <span class="eyebrow" id="liveSessionStatus">Sesión sin iniciar</span>
+              <h3 id="liveAudienceState">Sin publicar</h3>
+              <p id="liveAudienceUpdated">La pantalla se actualizará al publicar o cambiar lección.</p>
+              <div class="live-control-row">
+                <button class="secondary-button" id="liveRefreshAudienceBtn" type="button">Actualizar estado</button>
+              </div>
+            </article>
+
+            <article class="panel live-participants-card">
+              <div class="panel-heading compact">
+                <div>
+                  <span class="eyebrow">Participantes</span>
+                  <h3>Grupo</h3>
+                </div>
+                <strong id="liveParticipantCount">0</strong>
+              </div>
+              <div class="live-participant-list" id="liveParticipantList"></div>
+              <button class="ghost-button full" type="button" data-jump="users">Administrar usuarios</button>
+            </article>
+
+            <article class="panel live-assessment-card">
+              <span class="eyebrow">Evaluación</span>
+              <h3 id="liveAssessmentTitle">Evaluación final</h3>
+              <div class="live-assessment-stats">
+                <div><span>Intentos</span><strong id="liveAttemptCount">0</strong></div>
+                <div><span>En curso</span><strong id="liveInProgressCount">0</strong></div>
+                <div><span>Alertas</span><strong id="liveAlertCount">0</strong></div>
+              </div>
+              <div class="live-control-row">
+                <button class="primary-button" id="liveStartAssessmentBtn" type="button">Iniciar evaluación</button>
+                <button class="secondary-button" type="button" data-jump="bank">Banco y resultados</button>
+              </div>
+            </article>
+
+            <article class="panel live-exceptions-card span-2">
+              <div class="panel-heading">
+                <div>
+                  <span class="eyebrow">Excepciones</span>
+                  <h3>Revalidación presencial</h3>
+                </div>
+                <button class="secondary-button" id="liveRefreshAttemptsBtn" type="button">Actualizar</button>
+              </div>
+              <div class="live-attempt-list" id="liveAttemptList"></div>
+            </article>
+
+            <article class="panel live-log-card span-2">
+              <div class="panel-heading">
+                <div>
+                  <span class="eyebrow">Bitácora</span>
+                  <h3>Eventos de sesión</h3>
+                </div>
+                <span class="pill" id="liveLogCount">0</span>
+              </div>
+              <div class="live-event-list" id="liveEventList"></div>
+            </article>
+
+            <article class="panel live-history-card span-2">
+              <div class="panel-heading">
+                <div>
+                  <span class="eyebrow">Historial</span>
+                  <h3>Reporte de sesiones</h3>
+                </div>
+                <button class="secondary-button" id="liveRefreshHistoryBtn" type="button">Actualizar</button>
+              </div>
+              <div class="live-history-layout">
+                <div class="live-history-list" id="liveSessionHistoryList"></div>
+                <div class="live-session-report" id="liveSessionReport"></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="course" class="view">
+          <div class="course-hero section-heading">
+            <div>
+              <span class="eyebrow">Gestión de cursos</span>
+              <h2 data-course-field="title">Módulo Ofertas</h2>
+              <p data-course-field="description">Curso presencial inicial preparado para evolucionar a modalidad asíncrona.</p>
+              <div class="course-meta">
+                <span data-course-field="difficulty">Intermedia</span>
+                <span data-course-field="duration">6 horas</span>
+                <span data-course-field="status">Borrador revisable</span>
+                <span data-course-field="category">Operación comercial</span>
+              </div>
+            </div>
+            <div class="course-actions">
+              <button class="secondary-button" type="button" data-jump="player">Vista previa</button>
+              <button class="secondary-button" id="courseHeroEditBtn" type="button">Editar</button>
+              <span class="status-badge">Borrador</span>
+            </div>
+          </div>
+
+          <div class="course-switcher">
+            <label class="field">
+              <span>Módulo / curso activo</span>
+              <select id="courseSelector"></select>
+            </label>
+            <button class="secondary-button" id="newCourseBtn" type="button">Nuevo módulo/curso</button>
+          </div>
+
+          <div class="course-layout">
+            <article class="panel">
+              <h3>Resumen del curso</h3>
+              <dl class="definition-list">
+                <dt>Categoría</dt><dd data-course-field="category">Operación comercial</dd>
+                <dt>Dificultad</dt><dd data-course-field="difficulty">Intermedia</dd>
+                <dt>Duración</dt><dd data-course-field="duration">6 horas</dd>
+                <dt>Instructor</dt><dd data-course-field="instructor">Equipo técnico</dd>
+                <dt>Estado</dt><dd data-course-field="status">Borrador revisable</dd>
+                <dt>Inscritos</dt><dd id="overviewEnrollmentCount">0</dd>
+                <dt>Actualizado</dt><dd>Hoy</dd>
+                <dt>Completado</dt><dd>38%</dd>
+              </dl>
+              <button class="secondary-button full spaced-top" id="editCourseBtn">Editar curso</button>
+            </article>
+
+            <article class="panel">
+              <div class="panel-heading compact">
+                <h3>Inscripciones</h3>
+                <span class="pill" id="enrollmentCount">0</span>
+              </div>
+              <div class="cohort-control">
+                <span>Generación activa</span>
+                <strong id="activeCohortName">Generación inicial</strong>
+                <small id="activeCohortMeta">El avance se guarda por generación.</small>
+                <div class="cohort-actions">
+                  <button class="secondary-button" id="newCohortBtn" type="button">Nueva generación</button>
+                  <button class="ghost-button" id="resetPresentationBtn" type="button">Reiniciar presentación</button>
+                </div>
+              </div>
+              <div class="enrollment-stats">
+                <div><span>Inscritos</span><strong id="enrollmentCountMirror">0</strong></div>
+                <div><span>Capacidad</span><strong>30</strong></div>
+                <div><span>Completado</span><strong>38%</strong></div>
+              </div>
+              <div class="participant-form">
+                <label class="field">
+                  <span>Personal disponible</span>
+                  <select id="studentSelector"></select>
+                </label>
+                <button class="secondary-button full" id="enrollSelectedUserBtn" type="button">Inscribir seleccionado</button>
+              </div>
+              <button class="ghost-button full spaced-top" type="button" data-jump="users">Administrar usuarios</button>
+              <div class="participant-list" id="participantList"></div>
+            </article>
+
+            <article class="panel span-2">
+              <div class="panel-heading">
+                <h3>Secciones del curso</h3>
+                <div class="inline-actions">
+                  <button class="secondary-button" id="addModuleBtn">Agregar sección</button>
+                  <button class="primary-button" id="addLessonBtn">Agregar lección</button>
+                </div>
+              </div>
+              <div class="module-list" id="moduleList"></div>
+            </article>
+
+            <article class="panel span-2 resource-library-panel" data-role-control="instructor">
+              <div class="panel-heading">
+                <div>
+                  <span class="eyebrow">Biblioteca</span>
+                  <h3>Recursos del curso</h3>
+                </div>
+                <span class="pill" id="resourceCount">0</span>
+              </div>
+              <div class="resource-target-row">
+                <label class="field">
+                  <span>Lección destino</span>
+                  <select id="resourceTargetLesson"></select>
+                </label>
+                <p>Elige la lección exacta donde se integrará el recurso.</p>
+              </div>
+              <form class="resource-upload-form" id="resourceUploadForm">
+                <label class="field">
+                  <span>Archivo</span>
+                  <input name="file" type="file" accept="image/*,video/*,application/pdf,.doc,.docx,.xls,.xlsx,.csv,.txt">
+                </label>
+                <label class="field">
+                  <span>Tipo</span>
+                  <select name="type">
+                    <option value="image">Imagen</option>
+                    <option value="video">Video</option>
+                    <option value="pdf">PDF</option>
+                    <option value="document">Documento</option>
+                    <option value="spreadsheet">Hoja de cálculo</option>
+                    <option value="demo">Demo del sistema</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Alcance</span>
+                  <select name="scope">
+                    <option value="course_material">Material de curso</option>
+                    <option value="preparation">Repositorio del preparador</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Título</span>
+                  <input name="title" type="text" placeholder="Ej. Pantalla de carga de ofertas">
+                </label>
+                <label class="field">
+                  <span>Descripción breve</span>
+                  <input name="description" type="text" placeholder="Cuándo usar este recurso en clase">
+                </label>
+                <button class="secondary-button" type="submit">Subir recurso</button>
+              </form>
+              <div class="resource-scope-filter" role="tablist" aria-label="Filtrar recursos">
+                <button class="is-active" type="button" data-resource-scope-filter="all">Todo</button>
+                <button type="button" data-resource-scope-filter="course_material">Material de curso</button>
+                <button type="button" data-resource-scope-filter="preparation">Preparación</button>
+              </div>
+              <div class="resource-library-list" id="resourceLibraryList"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="player" class="view">
+          <div class="player-shell">
+            <aside class="player-nav">
+              <span class="eyebrow">Ruta del módulo</span>
+              <h3>Módulo Ofertas</h3>
+              <p class="player-subtitle">Ruta del módulo</p>
+              <div id="lessonNav" class="lesson-nav"></div>
+            </aside>
+            <button class="player-resizer" id="playerPathResizer" type="button" aria-label="Redimensionar ruta del módulo" title="Arrastra para ajustar el ancho"></button>
+
+            <article class="player-content">
+              <div class="lesson-context-bar" aria-label="Avance y recursos de la lección">
+                <div class="lesson-progress-bar">
+                  <span id="playerProgressLabel">Lección 1 de 9</span>
+                  <div class="mini-progress"><span id="playerProgressFill" style="width: 11%"></span></div>
+                  <strong id="playerProgressPercent">11%</strong>
+                </div>
+                <div class="lesson-resource-strip">
+                  <details class="lesson-menu">
+                    <summary>Recursos</summary>
+                    <div class="lesson-menu-panel" id="lessonResourceMenu">
+                      <button type="button" data-resource-download="formula">Fórmulas</button>
+                      <button type="button" data-resource-download="exercise">Ejercicio</button>
+                      <button type="button" data-resource-download="guide">Guía</button>
+                    </div>
+                  </details>
+                  <details class="lesson-menu" data-role-control="instructor">
+                    <summary>Modo presentador</summary>
+                    <div class="lesson-menu-panel presenter-menu-panel">
+                      <button class="secondary-button" id="previousLessonBtn" type="button">Anterior</button>
+                      <button class="secondary-button" id="nextLessonBtn" type="button">Siguiente</button>
+                      <button class="primary-button" id="publishAudienceBtn" type="button">Publicar en pantalla</button>
+                      <a class="audience-link" href="audience.html" target="_blank" rel="noreferrer">Abrir pantalla de audiencia</a>
+                      <small id="presenterStatus">Sin publicar en esta sesión.</small>
+                    </div>
+                  </details>
+                  <button class="secondary-button lesson-complete-button" id="completeLessonBtn" type="button">Marcar completada</button>
+                  <button class="primary-button lesson-evaluation-button" id="startPlayerAssessmentBtn" type="button">Iniciar evaluación</button>
+                </div>
+              </div>
+              <section class="class-mode-bar" data-role-control="instructor" aria-label="Modo clase">
+                <div class="class-mode-step">
+                  <span class="eyebrow">Modo clase</span>
+                  <strong id="classModeStepTitle">Guion listo para impartir</strong>
+                  <small id="classModeStepMeta">Selecciona o crea un paso de guion.</small>
+                </div>
+                <div class="class-mode-resource">
+                  <span>Recurso sugerido</span>
+                  <a id="classModeResourceLink" href="#" target="_blank" rel="noopener noreferrer">Sin recurso</a>
+                </div>
+                <div class="class-mode-actions">
+                  <button class="secondary-button" id="previousScriptStepBtn" type="button">Anterior</button>
+                  <button class="secondary-button" id="nextScriptStepBtn" type="button">Siguiente</button>
+                  <button class="primary-button" id="publishClassStepBtn" type="button">Publicar</button>
+                </div>
+              </section>
+              <section class="next-step-panel" aria-label="Siguiente paso">
+                <div>
+                  <span class="eyebrow">Siguiente paso</span>
+                  <strong id="lessonNextStep">Lee el contenido clave y resuelve la comprobación rápida.</strong>
+                </div>
+                <button class="ghost-button" id="jumpNextLessonBtn" type="button">Ir a la siguiente lección</button>
+              </section>
+              <span class="eyebrow" id="lessonModule">Módulo</span>
+              <h2 id="lessonTitle">Lección</h2>
+              <p id="lessonSummary">Contenido</p>
+              <div class="formula-card">
+                <span id="lessonPrimaryBlockTitle">Contenido clave</span>
+                <pre id="lessonFormula"></pre>
+              </div>
+              <div class="lesson-blocks" id="lessonBlocks"></div>
+              <section class="lesson-script-panel" data-role-control="instructor">
+                <div class="panel-heading compact">
+                  <div>
+                    <span class="eyebrow">Guion de clase</span>
+                    <h3>Ruta del instructor</h3>
+                  </div>
+                  <button class="secondary-button" id="addScriptStepBtn" type="button">Agregar paso</button>
+                </div>
+                <form class="script-inline-editor" id="scriptInlineForm">
+                  <input name="id" type="hidden">
+                  <label class="field">
+                    <span>Tipo</span>
+                    <select name="stepType">
+                      <option value="explain">Explicar</option>
+                      <option value="demo">Demostrar</option>
+                      <option value="question">Preguntar</option>
+                      <option value="exercise">Ejercicio</option>
+                      <option value="review">Revisar</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>Título</span>
+                    <input name="title" type="text" placeholder="Ej. Mostrar flujo de carga" required>
+                  </label>
+                  <label class="field">
+                    <span>Min</span>
+                    <input name="durationMin" type="number" min="1" max="90" value="3">
+                  </label>
+                  <label class="field span-2">
+                    <span>Nota para impartición</span>
+                    <textarea name="body" rows="2" placeholder="Qué explicar, qué pantalla mostrar o qué preguntar al grupo."></textarea>
+                  </label>
+                  <div class="script-inline-actions">
+                  <button class="secondary-button" type="button" id="cancelScriptEditBtn">Limpiar</button>
+                  <button class="primary-button" type="submit">Guardar paso</button>
+                  </div>
+                </form>
+                <div class="script-step-list" id="lessonScriptList"></div>
+              </section>
+              <div class="note-block">
+                <strong>Notas de la lección</strong>
+                <p id="lessonNote"></p>
+              </div>
+              <section class="learning-check-panel">
+                <div class="panel-heading compact">
+                  <div>
+                    <span class="eyebrow">Comprobación rápida</span>
+                    <h3>Antes de avanzar</h3>
+                  </div>
+                  <span class="pill" id="lessonCheckState">Pendiente</span>
+                </div>
+                <p id="lessonCheckPrompt">Responde una verificación breve para reforzar el concepto.</p>
+                <div class="quick-check-options" id="lessonCheckOptions"></div>
+                <p class="quick-check-feedback" id="lessonCheckFeedback"></p>
+              </section>
+              <section class="lesson-notes-grid">
+                <label class="field">
+                  <span>Mis notas</span>
+                  <textarea id="participantLessonNotes" rows="5" placeholder="Ideas, dudas o puntos que quieres repasar."></textarea>
+                </label>
+                <label class="field" data-role-control="instructor">
+                  <span>Notas privadas del instructor</span>
+                  <textarea id="instructorLessonNotes" rows="5" placeholder="Recordatorios para explicar, ejemplos del grupo o advertencias."></textarea>
+                </label>
+              </section>
+            </article>
+
+          </div>
+        </section>
+
+        <section id="bank" class="view">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Assessment engine</span>
+              <h2>Banco de preguntas</h2>
+              <p>Las preguntas viven fuera del curso para poder reutilizarlas, versionarlas y analizarlas.</p>
+            </div>
+            <div class="inline-actions">
+              <button class="secondary-button" id="editAssessmentBtn" type="button">Editar evaluación</button>
+              <button class="secondary-button" id="newQuestionBtn" type="button">Nueva pregunta</button>
+              <button class="primary-button" id="startAssessmentBtn">Iniciar evaluación final</button>
+            </div>
+          </div>
+
+          <div class="content-grid assessment-summary">
+            <article class="panel span-2">
+              <h3 id="assessmentTitle">Evaluación final</h3>
+              <p id="assessmentDescription">Cargando evaluación...</p>
+              <div class="platform-strip" id="assessmentMeta"></div>
+            </article>
+            <article class="panel">
+              <h3>Historial</h3>
+              <div id="attemptHistory" class="history-list"></div>
+            </article>
+          </div>
+
+          <article class="panel attempt-operations" data-role-control="instructor">
+            <div class="panel-heading">
+              <div>
+                <h3>Gestión de intentos</h3>
+                <p>Revalida casos presenciales con motivo obligatorio y trazabilidad.</p>
+              </div>
+              <button class="secondary-button" id="refreshAttemptOpsBtn" type="button">Actualizar</button>
+            </div>
+            <form class="attempt-group-extension" id="groupExtensionForm">
+              <label class="field compact-field">
+                <span>Minutos para el grupo</span>
+                <input name="extensionMinutes" type="number" min="1" max="480" value="30">
+              </label>
+              <label class="field">
+                <span>Motivo</span>
+                <input name="reason" type="text" placeholder="Ej. interrupción presencial por emergencia" required>
+              </label>
+              <label class="checkbox-field">
+                <input name="includeExpired" type="checkbox" checked>
+                <span>Reabrir intentos vencidos</span>
+              </label>
+              <button class="primary-button" type="submit">Extender grupo</button>
+            </form>
+            <div class="attempt-ops-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Participante</th>
+                    <th>Estado</th>
+                    <th>Inicio</th>
+                    <th>Resultado</th>
+                    <th>Eventos</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="attemptOpsTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <div class="table-panel">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pregunta</th>
+                  <th>Tema</th>
+                  <th>Tipo</th>
+                  <th>Dificultad</th>
+                  <th>Uso</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="questionTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="users" class="view">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Administración</span>
+              <h2>Usuarios</h2>
+              <p>Alta y mantenimiento de participantes, instructores y administradores.</p>
+            </div>
+            <button class="primary-button" id="newUserBtn" type="button">Nuevo usuario</button>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric-card"><span>Participantes</span><strong id="studentUserCount">0</strong><small>Usuarios con acceso a evaluaciones asignadas</small></article>
+            <article class="metric-card"><span>Instructores</span><strong id="instructorUserCount">0</strong><small>Responsables de cursos</small></article>
+            <article class="metric-card"><span>Administradores</span><strong id="adminUserCount">0</strong><small>Gestión general</small></article>
+            <article class="metric-card"><span>Total</span><strong id="totalUserCount">0</strong><small>Usuarios activos</small></article>
+          </div>
+
+          <div class="table-panel">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Correo</th>
+                  <th>Rol</th>
+                  <th>Módulos</th>
+                  <th>Alta</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="userTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="analytics" class="view">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Market training analytics</span>
+              <h2>Analítica del curso</h2>
+              <p>Indicadores diseñados para mejorar capacitación, no solo registrar asistencia.</p>
+            </div>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric-card"><span>Tasa de aprobación</span><strong id="analyticsPassRate">0%</strong><small id="analyticsAttempts">Sin intentos</small></article>
+            <article class="metric-card"><span>Pregunta más fallada</span><strong id="analyticsFailedTopic">-</strong><small id="analyticsFailedQuestion">Sin datos</small></article>
+            <article class="metric-card"><span>Tiempo invertido</span><strong id="analyticsTime">0 min</strong><small>Lecciones registradas</small></article>
+            <article class="metric-card"><span>Finalización</span><strong id="analyticsCompletion">0%</strong><small id="analyticsEnrollment">Grupo piloto</small></article>
+          </div>
+
+          <article class="panel">
+            <h3>Riesgos de aprendizaje</h3>
+            <div class="insight-list">
+              <div id="analyticsRiskAreas"><p>Sin intentos suficientes para detectar riesgos.</p></div>
+            </div>
+          </article>
+        </section>
+
+        <section id="certificates" class="view">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Certification</span>
+              <h2>Certificados</h2>
+            <p id="certificateIntro">Emisión automática al aprobar la evaluación final.</p>
+            </div>
+          </div>
+
+          <article class="certificate-preview">
+            <span>PCI Training Hub Certificate</span>
+            <h2 id="certificateCourseTitle">Módulo Ofertas</h2>
+            <p id="certificateStatus">Aún no hay certificado emitido para esta cuenta.</p>
+            <div class="certificate-meta">
+              <strong>ID único</strong>
+              <code id="certificateVerificationId">Pendiente</code>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="courseModal" aria-hidden="true">
+      <section class="modal-card" role="díalog" aria-modal="true" aria-labelledby="courseModalTitle">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">Course studio</span>
+            <h2 id="courseModalTitle">Editar curso</h2>
+          </div>
+          <button class="icon-button" id="closeCourseModal" aria-label="Cerrar">×</button>
+        </div>
+
+        <form id="courseForm" class="form-grid">
+          <label class="field span-2">
+            <span>Título</span>
+            <input name="title" type="text" required>
+          </label>
+          <label class="field span-2">
+            <span>Descripción</span>
+            <textarea name="description" rows="4" required></textarea>
+          </label>
+          <label class="field">
+            <span>Categoría</span>
+            <input name="category" type="text" required>
+          </label>
+          <label class="field">
+            <span>Dificultad</span>
+            <select name="difficulty">
+              <option>Básica</option>
+              <option>Intermedia</option>
+              <option>Avanzada</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Duración</span>
+            <input name="duration" type="text" required>
+          </label>
+          <label class="field">
+            <span>Instructor</span>
+            <input name="instructor" type="text" required>
+          </label>
+          <label class="field span-2">
+            <span>Estado</span>
+            <select name="status">
+              <option>Borrador revisable</option>
+              <option>Publicado</option>
+              <option>Archivado</option>
+            </select>
+          </label>
+
+          <div class="form-actions span-2">
+            <button type="submit" class="primary-button">Guardar cambios</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="studentModal" aria-hidden="true">
+      <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="studentModalTitle">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">Administración de usuarios</span>
+            <h2 id="studentModalTitle">Nuevo usuario</h2>
+          </div>
+          <button class="icon-button" id="closeStudentModal" aria-label="Cerrar">×</button>
+        </div>
+
+        <form id="studentForm" class="form-grid">
+          <input name="id" type="hidden">
+          <label class="field span-2">
+            <span>Nombre completo</span>
+            <input name="name" type="text" required>
+          </label>
+          <label class="field span-2">
+            <span>Correo</span>
+            <input name="email" type="email" required>
+          </label>
+          <label class="field">
+            <span>Rol</span>
+            <select name="role">
+              <option value="student">Participante</option>
+              <option value="instructor">Instructor</option>
+              <option value="admin">Administrador</option>
+            </select>
+          </label>
+          <label class="field" data-field="userPassword">
+            <span>Contraseña temporal</span>
+            <input name="password" type="text" placeholder="TrainingHub123!">
+          </label>
+          <div class="span-2 module-access-panel">
+            <div class="panel-heading compact">
+              <h3>Módulos permitidos</h3>
+              <button class="text-button" id="applyRoleModulesBtn" type="button">Usar permisos del rol</button>
+            </div>
+            <div class="module-access-grid" id="moduleAccessOptions"></div>
+          </div>
+          <div class="form-actions span-2">
+            <button type="button" class="ghost-button" id="cancelStudentBtn">Cancelar</button>
+            <button type="submit" class="primary-button">Guardar usuario</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="curriculumModal" aria-hidden="true">
+      <section class="modal-card" role="díalog" aria-modal="true" aria-labelledby="curriculumModalTitle">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">Course studio</span>
+            <h2 id="curriculumModalTitle">Editar estructura</h2>
+          </div>
+          <button class="icon-button" id="closeCurriculumModal" aria-label="Cerrar">×</button>
+        </div>
+
+        <form id="curriculumForm" class="form-grid">
+          <input name="mode" type="hidden">
+          <input name="id" type="hidden">
+          <label class="field span-2" data-field="moduleSelect">
+            <span>Sección</span>
+            <select name="moduleId"></select>
+          </label>
+          <label class="field" data-field="contentType">
+            <span>Tipo de contenido</span>
+            <select name="contentType">
+              <option value="note">Texto / nota</option>
+              <option value="image">Imagen</option>
+              <option value="video">Video</option>
+              <option value="link">Enlace</option>
+              <option value="live_demo">Demo del sistema</option>
+              <option value="pdf">PDF / documento</option>
+            </select>
+          </label>
+          <label class="field" data-field="assetUrl">
+            <span>URL del recurso</span>
+            <input name="assetUrl" type="url" placeholder="https://...">
+          </label>
+          <label class="field span-2">
+            <span>Título</span>
+            <input name="title" type="text" required>
+          </label>
+          <label class="field span-2">
+            <span>Resumen / contenido</span>
+            <textarea name="summary" rows="4"></textarea>
+          </label>
+          <label class="field">
+            <span>Duración minutos</span>
+            <input name="durationMinutes" type="number" min="0" value="45">
+          </label>
+          <label class="field">
+            <span>Estado</span>
+            <select name="status">
+              <option value="draft">Borrador</option>
+              <option value="published">Publicado</option>
+              <option value="archived">Archivado</option>
+            </select>
+          </label>
+
+          <div class="form-actions span-2">
+            <button type="button" class="ghost-button" id="deleteCurriculumBtn">Eliminar</button>
+            <button type="submit" class="primary-button">Guardar</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <div class="modal-backdrop assessment-workspace" id="assessmentModal" aria-hidden="true">
+      <section class="assessment-card" role="dialog" aria-modal="true" aria-labelledby="assessmentModalTitle">
+        <header class="assessment-topbar">
+          <div>
+            <span class="eyebrow">Modo evaluación</span>
+            <h2 id="assessmentModalTitle">Evaluación final</h2>
+            <p id="assessmentAttemptMeta">El tiempo y el avance se guardan durante el intento.</p>
+          </div>
+          <div class="assessment-topbar-actions">
+            <button class="icon-button" id="closeAssessmentModal" aria-label="Cerrar">×</button>
+          </div>
+        </header>
+
+        <div class="assessment-layout">
+          <aside class="assessment-status-panel" aria-label="Estado del intento">
+            <div class="assessment-control-block">
+              <span>Tiempo restante</span>
+              <div class="assessment-timer" id="assessmentTimer" aria-live="polite">--:--</div>
+            </div>
+            <div>
+              <span>Progreso</span>
+              <strong id="assessmentProgressText">0 de 0</strong>
+              <div class="wide-progress"><span id="assessmentProgressBar" style="width: 0%"></span></div>
+            </div>
+            <div>
+              <span>Guardado</span>
+              <strong id="assessmentAutosaveState">Listo</strong>
+              <small>Las respuestas se mantienen en este intento hasta enviarlo.</small>
+            </div>
+            <div>
+              <span>Calificación mínima</span>
+              <strong id="assessmentPassingScore">--%</strong>
+            </div>
+            <div class="assessment-panel-actions">
+              <strong id="assessmentSubmitProgress">Responde las preguntas para enviar.</strong>
+              <span id="assessmentSubmitHint">Puedes revisar antes de finalizar.</span>
+              <button type="submit" form="assessmentForm" class="primary-button" id="submitAssessmentBtn">Enviar evaluación</button>
+              <button type="button" class="ghost-button" id="cancelAssessmentBtn">Salir del intento</button>
+            </div>
+          </aside>
+
+          <form id="assessmentForm" class="assessment-form">
+            <div id="assessmentQuestions" class="assessment-question-list"></div>
+          </form>
+
+          <div id="assessmentResult" class="result-panel assessment-review"></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="questionModal" aria-hidden="true">
+      <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="questionModalTitle">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">Banco de preguntas</span>
+            <h2 id="questionModalTitle">Nueva pregunta</h2>
+          </div>
+          <button class="icon-button" id="closeQuestionModal" aria-label="Cerrar">&times;</button>
+        </div>
+
+        <form id="questionForm" class="form-grid">
+          <input name="id" type="hidden">
+          <label class="field">
+            <span>Tema</span>
+            <input name="topic" type="text" value="Ofertas de venta por unidad" required>
+          </label>
+          <label class="field">
+            <span>Categoría</span>
+            <input name="category" type="text" value="Operación comercial">
+          </label>
+          <label class="field">
+            <span>Tipo</span>
+            <select name="type">
+              <option value="multiple_choice">Opción múltiple</option>
+              <option value="true_false">Verdadero/Falso</option>
+              <option value="numeric">Numérica</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Dificultad</span>
+            <select name="difficulty">
+              <option value="basic">Básica</option>
+              <option value="intermediate" selected>Intermedia</option>
+              <option value="advanced">Avanzada</option>
+            </select>
+          </label>
+          <label class="field span-2">
+            <span>Pregunta</span>
+            <textarea name="prompt" rows="3" required></textarea>
+          </label>
+          <label class="field span-2">
+            <span>Explicación</span>
+            <textarea name="explanation" rows="3"></textarea>
+          </label>
+          <div class="span-2 question-options" id="questionOptions"></div>
+
+          <div class="form-actions span-2">
+            <button type="button" class="ghost-button" id="cancelQuestionBtn">Cancelar</button>
+            <button type="submit" class="primary-button">Guardar pregunta</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="assessmentEditorModal" aria-hidden="true">
+      <section class="modal-card assessment-editor-card" role="dialog" aria-modal="true" aria-labelledby="assessmentEditorTitle">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">Editor de evaluación</span>
+            <h2 id="assessmentEditorTitle">Configurar evaluación</h2>
+          </div>
+          <button class="icon-button" id="closeAssessmentEditorModal" aria-label="Cerrar">&times;</button>
+        </div>
+
+        <form id="assessmentEditorForm" class="form-grid">
+          <input name="id" type="hidden">
+          <label class="field span-2">
+            <span>Título</span>
+            <input name="title" type="text" required>
+          </label>
+          <label class="field span-2">
+            <span>Descripción</span>
+            <textarea name="description" rows="3"></textarea>
+          </label>
+          <label class="field">
+            <span>Tiempo límite</span>
+            <input name="timeLimitMinutes" type="number" min="1" max="600" required>
+          </label>
+          <label class="field">
+            <span>Intentos</span>
+            <input name="attemptsLimit" type="number" min="1" max="20" required>
+          </label>
+          <label class="field">
+            <span>Mínima aprobatoria</span>
+            <input name="passingScore" type="number" min="0" max="100" step="0.01" required>
+          </label>
+          <label class="field">
+            <span>Estado</span>
+            <select name="status">
+              <option value="draft">Borrador</option>
+              <option value="published">Publicada</option>
+              <option value="inactive">Inactiva</option>
+            </select>
+          </label>
+          <label class="field span-2 checkbox-field">
+            <input name="randomization" type="checkbox" checked>
+            <span>Mezclar preguntas al iniciar intento</span>
+          </label>
+          <label class="field">
+            <span>Nivel de control</span>
+            <select name="securityLevel">
+              <option value="basic">Básico</option>
+              <option value="controlled">Controlado</option>
+              <option value="certification">Certificación</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Eventos permitidos</span>
+            <input name="suspiciousEventLimit" type="number" min="1" max="20" value="3">
+          </label>
+          <label class="field">
+            <span>Selección de preguntas</span>
+            <select name="questionSelectionMode">
+              <option value="fixed">Preguntas seleccionadas</option>
+              <option value="random">Aleatoria desde banco</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Cantidad aleatoria</span>
+            <input name="questionCount" type="number" min="1" max="200" placeholder="Todas">
+          </label>
+          <label class="field">
+            <span>Filtro por tema</span>
+            <input name="topicFilter" type="text" placeholder="Power Query, AGC...">
+          </label>
+          <label class="field">
+            <span>Filtro por dificultad</span>
+            <select name="difficultyFilter">
+              <option value="">Todas</option>
+              <option value="basic">Básica</option>
+              <option value="intermediate">Intermedia</option>
+              <option value="advanced">Avanzada</option>
+            </select>
+          </label>
+          <div class="span-2 assessment-question-picker">
+            <div class="panel-heading">
+              <h3>Preguntas incluidas</h3>
+              <span class="pill" id="selectedQuestionCount">0</span>
+            </div>
+            <div id="assessmentQuestionPicker" class="question-picker-list"></div>
+          </div>
+
+          <div class="form-actions span-2">
+            <button type="button" class="ghost-button" id="cancelAssessmentEditorBtn">Cancelar</button>
+            <button type="submit" class="primary-button">Guardar evaluación</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="exceptionModal" aria-hidden="true">
+      <section class="modal-card exception-card" role="dialog" aria-modal="true" aria-labelledby="exceptionModalTitle">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">Control académico</span>
+            <h2 id="exceptionModalTitle">Registrar excepción</h2>
+          </div>
+          <button class="icon-button" id="closeExceptionModal" aria-label="Cerrar">&times;</button>
+        </div>
+
+        <form id="exceptionForm" class="form-grid">
+          <input name="mode" type="hidden">
+          <label class="field span-2">
+            <span>Motivo documentado</span>
+            <textarea name="reason" rows="4" minlength="5" placeholder="Ejemplo: participante salió por emergencia operativa durante evaluación presencial." required></textarea>
+          </label>
+          <label class="field" data-exception-field="extensionMinutes">
+            <span>Minutos adicionales</span>
+            <input name="extensionMinutes" type="number" min="1" max="180" value="30">
+          </label>
+          <label class="field" data-exception-field="attemptsGranted">
+            <span>Intentos extra</span>
+            <input name="attemptsGranted" type="number" min="1" max="5" value="1">
+          </label>
+          <p class="exception-note span-2" id="exceptionModalNote">Esta acción quedará registrada en auditoría.</p>
+          <div class="form-actions span-2">
+            <button type="button" class="ghost-button" id="cancelExceptionBtn">Cancelar</button>
+            <button type="submit" class="primary-button">Guardar excepción</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <div class="modal-backdrop product-dialog" id="productDialog" aria-hidden="true">
+      <section class="product-dialog-card" role="dialog" aria-modal="true" aria-labelledby="productDialogTitle">
+        <div class="product-dialog-mark" id="productDialogMark" aria-hidden="true">!</div>
+        <div class="product-dialog-copy">
+          <span class="eyebrow" id="productDialogEyebrow">Training Hub</span>
+          <h2 id="productDialogTitle">Confirmar acción</h2>
+          <p id="productDialogMessage">Esta acción quedará registrada.</p>
+        </div>
+        <div class="product-dialog-actions">
+          <button type="button" class="ghost-button" id="productDialogCancel">Cancelar</button>
+          <button type="button" class="primary-button" id="productDialogConfirm">Confirmar</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="toast" id="appToast" role="status" aria-live="polite"></div>
+
+    <script src="app.js?v=20260611-product-dialogs"></script>
+  </body>
+</html>

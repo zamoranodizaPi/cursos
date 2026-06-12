@@ -1,0 +1,8 @@
+services:
+  training-hub:
+    build:
+      context: .
+    container_name: training-hub
+    ports:
+      - "8090:80"
+    restart: unless-stopped

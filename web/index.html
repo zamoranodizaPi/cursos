@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PCI Training Hub | Modulo Ofertas</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand pci-brand">
+          <div>
+            <strong>PCI Energy Solutions</strong>
+            <span>Training Hub</span>
+          </div>
+        </div>
+
+        <nav class="main-nav" aria-label="Principal">
+          <button class="nav-item is-active" data-view="dashboard">Dashboard</button>
+          <button class="nav-item" data-view="course">Cursos</button>
+          <button class="nav-item" data-view="player">Player</button>
+          <button class="nav-item" data-view="bank">Banco de preguntas</button>
+          <button class="nav-item" data-view="analytics">Analitica</button>
+          <button class="nav-item" data-view="certificates">Certificados</button>
+        </nav>
+
+        <div class="sidebar-card">
+          <span class="eyebrow">Product Trainings</span>
+          <strong>Modulo Ofertas</strong>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <span class="eyebrow">PCI Energy Solutions</span>
+            <h1>Training Hub</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="ghost-button">Vista instructor</button>
+            <button class="primary-button" id="publishCourseBtn">Publicar curso</button>
+          </div>
+        </header>
+
+        <section id="dashboard" class="view is-visible">
+          <div class="hero-panel">
+            <div>
+            <span class="eyebrow">Bid-to-Bill enablement</span>
+              <h2 data-course-field="title">Modulo Ofertas</h2>
+              <p data-course-field="description">Entrenamiento profesional para preparar, validar y explicar ofertas de venta por unidad con criterios de mercado, trazabilidad y soporte tecnico.</p>
+          </div>
+            <div class="hero-stats">
+              <div><strong>6</strong><span>Modulos</span></div>
+              <div><strong>12</strong><span>Lecciones</span></div>
+              <div><strong>80%</strong><span>Aprobacion</span></div>
+            </div>
+          </div>
+
+          <div class="platform-strip">
+            <span>ETRM</span>
+            <span>Bid-to-Bill</span>
+            <span>Market Participation</span>
+            <span>Settlements</span>
+            <span>Portfolio Optimization</span>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric-card">
+              <span>Participantes</span>
+              <strong>24</strong>
+              <small>Grupo presencial piloto</small>
+            </article>
+            <article class="metric-card">
+              <span>Avance promedio</span>
+              <strong>38%</strong>
+              <small>Lecciones completadas</small>
+            </article>
+            <article class="metric-card">
+              <span>Assessments</span>
+              <strong>2</strong>
+              <small>Diagnostico y final</small>
+            </article>
+            <article class="metric-card">
+              <span>Certificados</span>
+              <strong>0</strong>
+              <small>Pendientes de aprobacion</small>
+            </article>
+          </div>
+
+          <div class="content-grid">
+            <article class="panel span-2">
+              <div class="panel-heading">
+                <h3>Continuar capacitacion</h3>
+                <button class="text-button" data-jump="player">Abrir player</button>
+              </div>
+              <div class="course-row">
+                <div class="course-code">MO</div>
+                <div>
+                  <strong>Precio incremental $/MWh</strong>
+                  <p>Leccion activa: formula termica, escalones de incremento y validacion operativa.</p>
+                  <div class="progress-line"><span style="width: 42%"></span></div>
+                </div>
+                <span class="pill">42%</span>
+              </div>
+            </article>
+
+            <article class="panel">
+              <h3>Proxima evaluacion</h3>
+              <p>Diagnostico tecnico de ofertas: 20 preguntas, 45 minutos, aprobacion minima de 80%.</p>
+              <button class="secondary-button" data-jump="bank">Ver banco</button>
+            </article>
+          </div>
+        </section>
+
+        <section id="course" class="view">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Course operations</span>
+              <h2 data-course-field="title">Modulo Ofertas</h2>
+              <p data-course-field="description">Curso presencial inicial preparado para evolucionar a modalidad asincrona.</p>
+            </div>
+            <span class="status-badge">Draft</span>
+          </div>
+
+          <div class="course-layout">
+            <article class="panel">
+              <h3>Configuracion</h3>
+              <dl class="definition-list">
+                <dt>Categoria</dt><dd data-course-field="category">Operacion comercial</dd>
+                <dt>Dificultad</dt><dd data-course-field="difficulty">Intermedia</dd>
+                <dt>Duracion</dt><dd data-course-field="duration">6 horas</dd>
+                <dt>Instructor</dt><dd data-course-field="instructor">Equipo tecnico</dd>
+                <dt>Estado</dt><dd data-course-field="status">Borrador revisable</dd>
+              </dl>
+              <button class="secondary-button full spaced-top" id="editCourseBtn">Editar curso</button>
+            </article>
+
+            <article class="panel span-2">
+              <div class="panel-heading">
+                <h3>Estructura del curso</h3>
+                <button class="primary-button" id="addLessonBtn">Agregar leccion</button>
+              </div>
+              <div class="module-list" id="moduleList"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="player" class="view">
+          <div class="player-shell">
+            <aside class="player-nav">
+              <span class="eyebrow">Learning path</span>
+              <h3>Modulo Ofertas</h3>
+              <p class="player-subtitle">Energy market operations path</p>
+              <div id="lessonNav" class="lesson-nav"></div>
+            </aside>
+
+            <article class="player-content">
+              <span class="eyebrow" id="lessonModule">Modulo</span>
+              <h2 id="lessonTitle">Leccion</h2>
+              <p id="lessonSummary">Contenido</p>
+              <div class="formula-card">
+                <span>Formula clave</span>
+                <pre id="lessonFormula"></pre>
+              </div>
+              <div class="note-block">
+                <strong>Notas del instructor</strong>
+                <p id="lessonNote"></p>
+              </div>
+            </article>
+
+            <aside class="player-side">
+              <div class="panel">
+                <h3>Progreso</h3>
+                <div class="progress-ring">42%</div>
+                <p>Guardado automatico listo para modalidad presencial o asincrona.</p>
+              </div>
+              <div class="panel">
+                <h3>Recursos</h3>
+                <ul class="clean-list">
+                  <li>Documento de formulas</li>
+                  <li>Ejercicio en hoja de calculo</li>
+                  <li>Guia de revision</li>
+                </ul>
+              </div>
+              <button class="primary-button full">Iniciar evaluacion</button>
+            </aside>
+          </div>
+        </section>
+
+        <section id="bank" class="view">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Assessment engine</span>
+              <h2>Banco de preguntas</h2>
+              <p>Las preguntas viven fuera del curso para poder reutilizarlas, versionarlas y analizarlas.</p>
+            </div>
+            <button class="primary-button">Nueva pregunta</button>
+          </div>
+
+          <div class="table-panel">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pregunta</th>
+                  <th>Tema</th>
+                  <th>Tipo</th>
+                  <th>Dificultad</th>
+                  <th>Uso</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Como se calcula el precio incremental para una unidad termica?</td>
+                  <td>Precio incremental</td>
+                  <td>Opcion multiple</td>
+                  <td>Intermedia</td>
+                  <td>12</td>
+                </tr>
+                <tr>
+                  <td>Que limite interviene en el calculo de RR10m?</td>
+                  <td>Servicios conexos</td>
+                  <td>Verdadero/Falso</td>
+                  <td>Basica</td>
+                  <td>8</td>
+                </tr>
+                <tr>
+                  <td>Ordena los pasos para calcular costo de arranque caliente.</td>
+                  <td>Arranques</td>
+                  <td>Ordenamiento</td>
+                  <td>Avanzada</td>
+                  <td>5</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="analytics" class="view">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Market training analytics</span>
+              <h2>Analitica del curso</h2>
+              <p>Indicadores disenados para mejorar capacitacion, no solo registrar asistencia.</p>
+            </div>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric-card"><span>Tasa de aprobacion</span><strong>76%</strong><small>Evaluacion diagnostica</small></article>
+            <article class="metric-card"><span>Pregunta mas fallada</span><strong>RRS</strong><small>Servicios conexos</small></article>
+            <article class="metric-card"><span>Tiempo promedio</span><strong>31 min</strong><small>Por intento</small></article>
+            <article class="metric-card"><span>Finalizacion</span><strong>58%</strong><small>Grupo piloto</small></article>
+          </div>
+
+          <article class="panel">
+            <h3>Riesgos de aprendizaje</h3>
+            <div class="insight-list">
+              <div><strong>Precio incremental</strong><span>Buen desempeno general</span><div class="progress-line"><span style="width: 82%"></span></div></div>
+              <div><strong>Reservas no rodantes</strong><span>Requiere refuerzo</span><div class="progress-line warning"><span style="width: 46%"></span></div></div>
+              <div><strong>Costos de arranque</strong><span>Desempeno medio</span><div class="progress-line"><span style="width: 64%"></span></div></div>
+            </div>
+          </article>
+        </section>
+
+        <section id="certificates" class="view">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Certification</span>
+              <h2>Certificados</h2>
+              <p>Emision automatica al cumplir avance y umbral de evaluacion.</p>
+            </div>
+          </div>
+
+          <article class="certificate-preview">
+            <span>PCI Training Hub Certificate</span>
+            <h2>Modulo Ofertas</h2>
+            <p>Emitido al participante que apruebe con minimo 80% y complete las lecciones requeridas.</p>
+            <div class="certificate-meta">
+              <strong>ID unico</strong>
+              <code>TH-MO-2026-0001</code>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="courseModal" aria-hidden="true">
+      <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="courseModalTitle">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">Course studio</span>
+            <h2 id="courseModalTitle">Editar curso</h2>
+          </div>
+          <button class="icon-button" id="closeCourseModal" aria-label="Cerrar">×</button>
+        </div>
+
+        <form id="courseForm" class="form-grid">
+          <label class="field span-2">
+            <span>Titulo</span>
+            <input name="title" type="text" required>
+          </label>
+          <label class="field span-2">
+            <span>Descripcion</span>
+            <textarea name="description" rows="4" required></textarea>
+          </label>
+          <label class="field">
+            <span>Categoria</span>
+            <input name="category" type="text" required>
+          </label>
+          <label class="field">
+            <span>Dificultad</span>
+            <select name="difficulty">
+              <option>Basica</option>
+              <option>Intermedia</option>
+              <option>Avanzada</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Duracion</span>
+            <input name="duration" type="text" required>
+          </label>
+          <label class="field">
+            <span>Instructor</span>
+            <input name="instructor" type="text" required>
+          </label>
+          <label class="field span-2">
+            <span>Estado</span>
+            <select name="status">
+              <option>Borrador revisable</option>
+              <option>Publicado</option>
+              <option>Archivado</option>
+            </select>
+          </label>
+
+          <div class="form-actions span-2">
+            <button type="button" class="ghost-button" id="resetCourseBtn">Restaurar demo</button>
+            <button type="submit" class="primary-button">Guardar cambios</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

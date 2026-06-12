@@ -1,0 +1,11 @@
+node_modules/
+backend/node_modules/
+backend/dist/
+
+tools/qa/test-results/
+tools/qa/playwright-report/
+tools/qa/tools/
+
+tmp-edge-profile*/
+tmp-traininghub-*.png
+tmp_*.cjs

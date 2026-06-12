@@ -1,0 +1,48 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: training-hub-postgres
+    environment:
+      POSTGRES_DB: training_hub
+      POSTGRES_USER: training_hub
+      POSTGRES_PASSWORD: training_hub
+    ports:
+      - "5434:5432"
+    volumes:
+      - training_hub_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U training_hub -d training_hub"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+    container_name: training-hub-api
+    env_file:
+      - ./backend/.env.example
+    environment:
+      DATABASE_URL: postgresql://training_hub:training_hub@postgres:5432/training_hub?schema=public
+      CORS_ORIGIN: http://localhost:8090
+    ports:
+      - "3000:3000"
+    volumes:
+      - training_hub_uploads:/app/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: training-hub
+    ports:
+      - "8090:80"
+    depends_on:
+      - backend
+
+volumes:
+  training_hub_pgdata:
+  training_hub_uploads:

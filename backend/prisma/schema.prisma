@@ -1,0 +1,624 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  admin
+  instructor
+  student
+}
+
+enum CourseStatus {
+  draft
+  published
+  archived
+}
+
+enum Difficulty {
+  basic
+  intermediate
+  advanced
+}
+
+enum LessonStatus {
+  draft
+  published
+  archived
+}
+
+enum ContentBlockType {
+  video
+  image
+  pdf
+  link
+  live_demo
+  quiz
+  assignment
+  note
+}
+
+enum EnrollmentStatus {
+  active
+  completed
+  cancelled
+}
+
+enum ProgressStatus {
+  not_started
+  in_progress
+  completed
+}
+
+enum QuestionType {
+  multiple_choice
+  multi_select
+  true_false
+  numeric
+  matching
+  ordering
+  case_study
+  essay
+}
+
+enum AttemptStatus {
+  in_progress
+  submitted
+  expired
+  suspicious
+}
+
+enum AssessmentStatus {
+  draft
+  published
+  inactive
+}
+
+enum AssessmentSecurityLevel {
+  basic
+  controlled
+  certification
+}
+
+enum LiveSessionStatus {
+  scheduled
+  active
+  closed
+}
+
+enum LiveAttendanceStatus {
+  present
+  absent
+  excused
+}
+
+enum QuestionSelectionMode {
+  fixed
+  random
+}
+
+model User {
+  id              String              @id @default(uuid())
+  name            String
+  email           String              @unique
+  passwordHash    String
+  role            Role                @default(student)
+  moduleAccess    Json?
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+  deletedAt       DateTime?
+  coursesCreated  Course[]            @relation("CourseInstructor")
+  resources       LearningResource[]
+  scriptSteps     LessonScriptStep[]
+  enrollments     Enrollment[]
+  progress        Progress[]
+  attempts        AssessmentAttempt[]
+  certificates    Certificate[]
+  lessonNotes     LessonNote[]
+  lessonChecks    LessonCheckResult[]
+  liveSessions    LiveSession[]         @relation("LiveSessionInstructor")
+  liveAttendances LiveSessionAttendance[]
+  liveEvents      LiveSessionEvent[]     @relation("LiveSessionActor")
+
+  @@index([role])
+  @@map("users")
+}
+
+model Course {
+  id              String              @id @default(uuid())
+  title           String
+  slug            String              @unique
+  description     String?
+  category        String?
+  difficulty      Difficulty          @default(intermediate)
+  durationMinutes Int                 @default(0)
+  status          CourseStatus        @default(draft)
+  instructorId    String
+  enrollmentCount Int                 @default(0)
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+  deletedAt       DateTime?
+  instructor      User                @relation("CourseInstructor", fields: [instructorId], references: [id])
+  modules         CourseModule[]
+  resources       LearningResource[]
+  cohorts         CourseCohort[]
+  enrollments     Enrollment[]
+  assessments     Assessment[]
+  certificates    Certificate[]
+  questionBanks   QuestionBank[]
+  liveSessions    LiveSession[]
+
+  @@index([status])
+  @@index([instructorId])
+  @@map("courses")
+}
+
+model CourseCohort {
+  id          String        @id @default(uuid())
+  courseId    String
+  name        String
+  status      String        @default("active")
+  startsAt    DateTime?
+  endsAt      DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  course      Course        @relation(fields: [courseId], references: [id])
+  enrollments Enrollment[]
+  liveSessions LiveSession[]
+
+  @@index([courseId, status])
+  @@map("course_cohorts")
+}
+
+model CourseModule {
+  id        String    @id @default(uuid())
+  courseId  String
+  title     String
+  summary   String?
+  position  Int       @default(0)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  course    Course    @relation(fields: [courseId], references: [id])
+  lessons   Lesson[]
+
+  @@index([courseId, position])
+  @@map("modules")
+}
+
+model Lesson {
+  id              String         @id @default(uuid())
+  moduleId        String
+  title           String
+  summary         String?
+  durationMinutes Int            @default(0)
+  position        Int            @default(0)
+  status          LessonStatus   @default(draft)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  deletedAt       DateTime?
+  module          CourseModule   @relation(fields: [moduleId], references: [id])
+  contentBlocks   ContentBlock[]
+  scriptSteps     LessonScriptStep[]
+  progress        Progress[]
+  notes           LessonNote[]
+  checkResults    LessonCheckResult[]
+  liveSessions    LiveSession[]
+  assessments     Assessment[]
+
+  @@index([moduleId, position])
+  @@map("lessons")
+}
+
+model LiveSession {
+  id              String                  @id @default(uuid())
+  courseId        String
+  cohortId        String?
+  instructorId    String
+  title           String
+  status          LiveSessionStatus       @default(active)
+  startedAt       DateTime                @default(now())
+  closedAt        DateTime?
+  currentLessonId String?
+  lessonIndex     Int                     @default(0)
+  lessonTotal     Int                     @default(0)
+  progressPercent Decimal                 @default(0) @db.Decimal(5, 2)
+  notes           String?
+  createdAt       DateTime                @default(now())
+  updatedAt       DateTime                @updatedAt
+  course          Course                  @relation(fields: [courseId], references: [id])
+  cohort          CourseCohort?           @relation(fields: [cohortId], references: [id])
+  instructor      User                    @relation("LiveSessionInstructor", fields: [instructorId], references: [id])
+  currentLesson   Lesson?                 @relation(fields: [currentLessonId], references: [id])
+  attendances     LiveSessionAttendance[]
+  events          LiveSessionEvent[]
+
+  @@index([courseId, status])
+  @@index([cohortId, status])
+  @@index([instructorId])
+  @@map("live_sessions")
+}
+
+model LiveSessionAttendance {
+  id             String               @id @default(uuid())
+  sessionId      String
+  userId         String
+  enrollmentId   String?
+  status         LiveAttendanceStatus @default(present)
+  joinedAt       DateTime?
+  leftAt         DateTime?
+  lastSeenAt     DateTime?
+  progressAtJoin Decimal?             @db.Decimal(5, 2)
+  notes          String?
+  session        LiveSession          @relation(fields: [sessionId], references: [id])
+  user           User                 @relation(fields: [userId], references: [id])
+  enrollment     Enrollment?          @relation(fields: [enrollmentId], references: [id])
+
+  @@unique([sessionId, userId])
+  @@index([userId])
+  @@map("live_session_attendance")
+}
+
+model LiveSessionEvent {
+  id           String      @id @default(uuid())
+  sessionId    String
+  actorId      String?
+  type         String
+  title        String
+  detail       String?
+  detailJson   Json?
+  createdAt    DateTime    @default(now())
+  session      LiveSession @relation(fields: [sessionId], references: [id])
+  actor        User?       @relation("LiveSessionActor", fields: [actorId], references: [id])
+
+  @@index([sessionId, createdAt])
+  @@index([type])
+  @@map("live_session_events")
+}
+
+model ContentBlock {
+  id           String           @id @default(uuid())
+  lessonId     String
+  type         ContentBlockType
+  title        String?
+  body         String?
+  assetUrl     String?
+  metadataJson Json?
+  position     Int              @default(0)
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+  lesson       Lesson           @relation(fields: [lessonId], references: [id])
+
+  @@index([lessonId, position])
+  @@map("content_blocks")
+}
+
+model LearningResource {
+  id          String   @id @default(uuid())
+  courseId    String
+  uploaderId  String
+  title       String
+  description String?
+  type        String
+  scope       String   @default("course_material")
+  fileName    String
+  mimeType    String
+  sizeBytes   Int
+  url         String
+  storageKey  String?
+  version     Int      @default(1)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  course      Course   @relation(fields: [courseId], references: [id])
+  uploader    User     @relation(fields: [uploaderId], references: [id])
+
+  @@index([courseId, scope])
+  @@index([courseId, type])
+  @@index([uploaderId])
+  @@map("learning_resources")
+}
+
+model LessonScriptStep {
+  id          String   @id @default(uuid())
+  lessonId    String
+  authorId    String
+  title       String
+  body        String?
+  stepType    String   @default("explain")
+  durationMin Int      @default(3)
+  position    Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  lesson      Lesson   @relation(fields: [lessonId], references: [id])
+  author      User     @relation(fields: [authorId], references: [id])
+
+  @@index([lessonId, position])
+  @@index([authorId])
+  @@map("lesson_script_steps")
+}
+
+model Enrollment {
+  id              String           @id @default(uuid())
+  courseId        String
+  cohortId        String?
+  userId          String
+  status          EnrollmentStatus @default(active)
+  progressPercent Decimal          @default(0) @db.Decimal(5, 2)
+  enrolledAt      DateTime         @default(now())
+  completedAt     DateTime?
+  course          Course           @relation(fields: [courseId], references: [id])
+  cohort          CourseCohort?    @relation(fields: [cohortId], references: [id])
+  user            User             @relation(fields: [userId], references: [id])
+  progress        Progress[]
+  liveAttendances LiveSessionAttendance[]
+
+  @@unique([courseId, userId, cohortId])
+  @@index([courseId, cohortId])
+  @@index([userId])
+  @@map("enrollments")
+}
+
+model Progress {
+  id               String         @id @default(uuid())
+  enrollmentId     String
+  userId           String
+  lessonId         String
+  status           ProgressStatus @default(not_started)
+  progressPercent  Decimal        @default(0) @db.Decimal(5, 2)
+  timeSpentSeconds Int            @default(0)
+  lastSeenAt       DateTime?
+  completedAt      DateTime?
+  updatedAt        DateTime       @updatedAt
+  enrollment       Enrollment     @relation(fields: [enrollmentId], references: [id])
+  user             User           @relation(fields: [userId], references: [id])
+  lesson           Lesson         @relation(fields: [lessonId], references: [id])
+
+  @@unique([enrollmentId, lessonId])
+  @@index([userId])
+  @@map("progress")
+}
+
+model LessonNote {
+  id        String   @id @default(uuid())
+  lessonId  String
+  userId    String
+  visibility String  @default("participant")
+  body      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  lesson    Lesson   @relation(fields: [lessonId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@unique([lessonId, userId, visibility])
+  @@index([userId])
+  @@map("lesson_notes")
+}
+
+model LessonCheckResult {
+  id             String   @id @default(uuid())
+  lessonId       String
+  userId         String
+  prompt         String
+  selectedIndex  Int
+  correct        Boolean
+  feedback       String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  lesson         Lesson   @relation(fields: [lessonId], references: [id])
+  user           User     @relation(fields: [userId], references: [id])
+
+  @@unique([lessonId, userId, prompt])
+  @@index([userId])
+  @@map("lesson_check_results")
+}
+
+model QuestionBank {
+  id        String     @id @default(uuid())
+  courseId  String?
+  name      String
+  category  String?
+  topic     String?
+  version   Int        @default(1)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  course    Course?    @relation(fields: [courseId], references: [id])
+  questions Question[]
+
+  @@index([courseId])
+  @@index([category, topic])
+  @@map("question_bank")
+}
+
+model Question {
+  id           String               @id @default(uuid())
+  bankId       String
+  type         QuestionType
+  prompt       String
+  explanation  String?
+  difficulty   Difficulty           @default(intermediate)
+  weight       Decimal              @default(1) @db.Decimal(8, 2)
+  version      Int                  @default(1)
+  usageCount   Int                  @default(0)
+  createdAt    DateTime             @default(now())
+  updatedAt    DateTime             @updatedAt
+  bank         QuestionBank         @relation(fields: [bankId], references: [id])
+  options      QuestionOption[]
+  assessments  AssessmentQuestion[]
+  answers      AssessmentAnswer[]
+
+  @@index([bankId])
+  @@index([type])
+  @@map("questions")
+}
+
+model QuestionOption {
+  id         String  @id @default(uuid())
+  questionId String
+  labelText  String
+  isCorrect  Boolean @default(false)
+  position   Int     @default(0)
+  question   Question @relation(fields: [questionId], references: [id])
+
+  @@index([questionId, position])
+  @@map("question_options")
+}
+
+model Assessment {
+  id                String               @id @default(uuid())
+  courseId          String?
+  lessonId          String?
+  title             String
+  description       String?
+  timeLimitMinutes  Int                  @default(30)
+  attemptsLimit     Int                  @default(1)
+  passingScore      Decimal              @default(70) @db.Decimal(5, 2)
+  randomization     Boolean              @default(true)
+  securityLevel     AssessmentSecurityLevel @default(basic)
+  questionSelectionMode QuestionSelectionMode @default(fixed)
+  questionCount      Int?
+  topicFilter        String?
+  difficultyFilter   Difficulty?
+  suspiciousEventLimit Int                @default(3)
+  status            AssessmentStatus     @default(published)
+  createdAt         DateTime             @default(now())
+  updatedAt         DateTime             @updatedAt
+  course            Course?              @relation(fields: [courseId], references: [id])
+  lesson            Lesson?              @relation(fields: [lessonId], references: [id])
+  questions         AssessmentQuestion[]
+  attempts          AssessmentAttempt[]
+  attemptGrants     AssessmentAttemptGrant[]
+  auditLogs         AssessmentAuditLog[]
+
+  @@index([courseId])
+  @@index([lessonId])
+  @@map("assessments")
+}
+
+model AssessmentQuestion {
+  id           String     @id @default(uuid())
+  assessmentId String
+  questionId   String
+  points       Decimal    @default(1) @db.Decimal(8, 2)
+  position     Int        @default(0)
+  assessment   Assessment @relation(fields: [assessmentId], references: [id])
+  question     Question   @relation(fields: [questionId], references: [id])
+
+  @@unique([assessmentId, questionId])
+  @@index([assessmentId, position])
+  @@map("assessment_questions")
+}
+
+model AssessmentAttempt {
+  id           String             @id @default(uuid())
+  assessmentId String
+  userId       String
+  startedAt    DateTime           @default(now())
+  submittedAt  DateTime?
+  score        Decimal?           @db.Decimal(8, 2)
+  passed       Boolean?
+  status       AttemptStatus      @default(in_progress)
+  ipAddress    String?
+  userAgent    String?
+  completedInSeconds Int?
+  suspiciousEventCount Int        @default(0)
+  timeExtensionSeconds Int        @default(0)
+  voidedAt     DateTime?
+  voidedById   String?
+  voidReason   String?
+  reopenedAt   DateTime?
+  reopenedById String?
+  reopenReason String?
+  questionOrder Json?
+  snapshotJson  Json?
+  assessment   Assessment         @relation(fields: [assessmentId], references: [id])
+  user         User               @relation(fields: [userId], references: [id])
+  answers      AssessmentAnswer[]
+  events       AssessmentAttemptEvent[]
+  certificates Certificate[]
+  auditLogs    AssessmentAuditLog[]
+
+  @@index([assessmentId, userId])
+  @@map("assessment_attempts")
+}
+
+model AssessmentAttemptGrant {
+  id              String     @id @default(uuid())
+  assessmentId    String
+  userId          String
+  grantedById     String?
+  attemptsGranted Int        @default(1)
+  reason          String
+  createdAt       DateTime   @default(now())
+  assessment      Assessment @relation(fields: [assessmentId], references: [id])
+
+  @@index([assessmentId, userId])
+  @@map("assessment_attempt_grants")
+}
+
+model AssessmentAuditLog {
+  id           String             @id @default(uuid())
+  assessmentId String?
+  attemptId    String?
+  actorId      String?
+  action       String
+  reason       String
+  detailJson   Json?
+  createdAt    DateTime           @default(now())
+  assessment   Assessment?        @relation(fields: [assessmentId], references: [id])
+  attempt      AssessmentAttempt? @relation(fields: [attemptId], references: [id])
+
+  @@index([assessmentId])
+  @@index([attemptId])
+  @@index([action])
+  @@map("assessment_audit_logs")
+}
+
+model AssessmentAnswer {
+  id               String            @id @default(uuid())
+  attemptId        String
+  questionId       String
+  selectedOptionId String?
+  responseJson     Json?
+  isCorrect        Boolean?
+  pointsAwarded    Decimal           @default(0) @db.Decimal(8, 2)
+  attempt          AssessmentAttempt @relation(fields: [attemptId], references: [id])
+  question         Question          @relation(fields: [questionId], references: [id])
+
+  @@index([attemptId])
+  @@map("assessment_answers")
+}
+
+model AssessmentAttemptEvent {
+  id          String            @id @default(uuid())
+  attemptId   String
+  type        String
+  detailJson  Json?
+  createdAt   DateTime          @default(now())
+  attempt     AssessmentAttempt @relation(fields: [attemptId], references: [id])
+
+  @@index([attemptId])
+  @@index([type])
+  @@map("assessment_attempt_events")
+}
+
+model Certificate {
+  id                  String             @id @default(uuid())
+  userId              String
+  courseId            String
+  assessmentAttemptId String?
+  score               Decimal            @db.Decimal(8, 2)
+  issuedAt            DateTime           @default(now())
+  verificationId      String             @unique
+  pdfUrl              String?
+  user                User               @relation(fields: [userId], references: [id])
+  course              Course             @relation(fields: [courseId], references: [id])
+  assessmentAttempt   AssessmentAttempt? @relation(fields: [assessmentAttemptId], references: [id])
+
+  @@index([userId])
+  @@index([courseId])
+  @@map("certificates")
+}
